@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hope Past Cancer — Supporting Children & Families</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:      #0A1628;
+    --navy-mid:  #1E3A5F;
+    --navy-light:#2A5080;
+    --gold:      #C9973A;
+    --gold-light:#E8B84B;
+    --gold-pale: #F5E6C8;
+    --white:     #FFFFFF;
+    --off-white: #F8F6F1;
+    --text-dark: #0A1628;
+    --text-mid:  #3D5A7A;
+    --text-muted:#6B8BAD;
+    --border:    rgba(201,151,58,0.2);
+    --shadow:    0 4px 24px rgba(10,22,40,0.10);
+    --shadow-lg: 0 12px 48px rgba(10,22,40,0.16);
+    --radius:    12px;
+    --radius-lg: 20px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    color: var(--text-dark);
+    background: var(--white);
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Playfair Display', serif;
+    line-height: 1.2;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(10,22,40,0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,151,58,0.15);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px;
+    transition: box-shadow .3s;
+  }
+  nav.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,0.3); }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none;
+  }
+  .nav-logo-icon {
+    width: 36px; height: 36px;
+  }
+  .nav-logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 700;
+    color: var(--white);
+    line-height: 1.15;
+  }
+  .nav-logo-text span { color: var(--gold-light); display: block; font-size: .75rem; font-weight: 400; font-family: 'Inter', sans-serif; letter-spacing: .06em; text-transform: uppercase; }
+
+  .nav-links {
+    display: flex; align-items: center; gap: .25rem;
+    list-style: none;
+  }
+  .nav-links a {
+    color: rgba(255,255,255,0.80);
+    text-decoration: none;
+    font-size: .82rem; font-weight: 500;
+    padding: .4rem .7rem;
+    border-radius: 6px;
+    transition: color .2s, background .2s;
+    letter-spacing: .02em;
+  }
+  .nav-links a:hover { color: var(--gold-light); background: rgba(232,184,75,0.08); }
+  .nav-links .nav-donate a {
+    background: var(--gold); color: var(--navy);
+    padding: .45rem 1.1rem; border-radius: 8px; font-weight: 600;
+  }
+  .nav-links .nav-donate a:hover { background: var(--gold-light); }
+
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: .5rem; }
+  .hamburger span { display: block; width: 24px; height: 2px; background: var(--white); border-radius: 2px; transition: .3s; }
+
+  .mobile-menu {
+    display: none; position: fixed; top: 68px; left: 0; right: 0;
+    background: var(--navy); padding: 1.5rem 2rem;
+    flex-direction: column; gap: .5rem; z-index: 999;
+    border-bottom: 1px solid rgba(201,151,58,0.15);
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    color: rgba(255,255,255,0.85); text-decoration: none;
+    font-size: .95rem; font-weight: 500; padding: .75rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    transition: color .2s;
+  }
+  .mobile-menu a:hover { color: var(--gold-light); }
+  .mobile-menu .mob-donate {
+    margin-top: .5rem; background: var(--gold); color: var(--navy) !important;
+    text-align: center; border-radius: 8px; padding: .85rem !important;
+    font-weight: 600 !important; border-bottom: none !important;
+  }
+
+  /* ── HERO ── */
+  #home {
+    min-height: 100vh;
+    background: linear-gradient(160deg, #040D1A 0%, #0A1628 45%, #162640 100%);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+    padding: 7rem 2rem 4rem;
+  }
+
+  .hero-arc {
+    position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 120%; max-width: 1400px;
+    pointer-events: none;
+  }
+
+  .hero-stars {
+    position: absolute; inset: 0; pointer-events: none;
+  }
+  .star {
+    position: absolute; border-radius: 50%;
+    background: white; animation: twinkle var(--d, 3s) ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: var(--min-op, .2); transform: scale(1); }
+    50% { opacity: var(--max-op, .8); transform: scale(1.3); }
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    text-align: center; max-width: 760px; margin: 0 auto;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: .5rem;
+    background: rgba(201,151,58,0.12); border: 1px solid rgba(201,151,58,0.3);
+    color: var(--gold-light); font-size: .78rem; font-weight: 600;
+    letter-spacing: .1em; text-transform: uppercase;
+    padding: .45rem 1.1rem; border-radius: 100px; margin-bottom: 1.75rem;
+    animation: fadeUp .8s ease both;
+  }
+  .hero-eyebrow::before {
+    content: ''; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--gold-light); display: block;
+  }
+
+  .hero-h1 {
+    font-size: clamp(2.8rem, 7vw, 5.2rem);
+    color: var(--white); font-weight: 700; margin-bottom: 1.25rem;
+    animation: fadeUp .8s .15s ease both;
+  }
+  .hero-h1 em { color: var(--gold-light); font-style: normal; }
+
+  .hero-sub {
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
+    color: rgba(255,255,255,0.72); font-weight: 300;
+    max-width: 580px; margin: 0 auto 2.5rem;
+    animation: fadeUp .8s .3s ease both;
+  }
+
+  .hero-btns {
+    display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+    animation: fadeUp .8s .45s ease both;
+  }
+  .btn-primary {
+    background: var(--gold); color: var(--navy);
+    padding: .9rem 2rem; border-radius: 10px;
+    font-weight: 600; font-size: .95rem; text-decoration: none;
+    transition: background .2s, transform .15s, box-shadow .2s;
+    box-shadow: 0 4px 20px rgba(201,151,58,0.35);
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); box-shadow: 0 8px 28px rgba(201,151,58,0.45); }
+
+  .btn-outline {
+    border: 1.5px solid rgba(255,255,255,0.35); color: var(--white);
+    padding: .9rem 2rem; border-radius: 10px;
+    font-weight: 500; font-size: .95rem; text-decoration: none;
+    transition: border-color .2s, background .2s, transform .15s;
+  }
+  .btn-outline:hover { border-color: var(--gold-light); background: rgba(232,184,75,0.08); transform: translateY(-1px); }
+
+  .hero-scroll {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: .5rem;
+    color: rgba(255,255,255,0.35); font-size: .72rem; letter-spacing: .08em;
+    text-transform: uppercase; z-index: 2;
+    animation: fadeUp .8s .8s ease both;
+  }
+  .scroll-line {
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, rgba(201,151,58,0.6), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse { 0%, 100% { opacity: .4; } 50% { opacity: 1; } }
+
+  /* ── SECTIONS SHARED ── */
+  section { padding: 6rem 2rem; }
+  .container { max-width: 1120px; margin: 0 auto; }
+
+  .section-label {
+    font-size: .72rem; font-weight: 600; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: .75rem;
+  }
+  .section-title {
+    font-size: clamp(1.9rem, 4vw, 2.7rem);
+    color: var(--navy); margin-bottom: 1rem;
+  }
+  .section-sub {
+    font-size: 1.05rem; color: var(--text-mid);
+    max-width: 560px; line-height: 1.7;
+  }
+  .section-header { margin-bottom: 3.5rem; }
+  .section-header.centered { text-align: center; }
+  .section-header.centered .section-sub { margin: 0 auto; }
+
+  .divider {
+    width: 48px; height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    border-radius: 2px; margin-bottom: 1.5rem;
+  }
+  .centered .divider { margin: 0 auto 1.5rem; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .fade-in { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── ABOUT ── */
+  #about { background: var(--off-white); }
+
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+  }
+
+  .about-visual {
+    position: relative;
+  }
+  .about-card-visual {
+    background: linear-gradient(145deg, var(--navy) 0%, var(--navy-mid) 100%);
+    border-radius: var(--radius-lg); padding: 3rem;
+    color: white; position: relative; overflow: hidden;
+    box-shadow: var(--shadow-lg);
+  }
+  .about-card-visual::before {
+    content: '';
+    position: absolute; top: -40px; right: -40px;
+    width: 180px; height: 180px;
+    background: radial-gradient(circle, rgba(201,151,58,0.25) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .about-card-visual .quote-mark {
+    font-family: 'Playfair Display', serif;
+    font-size: 6rem; line-height: 1; color: rgba(201,151,58,0.3);
+    display: block; margin-bottom: -.5rem;
+  }
+  .about-card-visual p {
+    font-size: 1.1rem; line-height: 1.75; font-style: italic;
+    color: rgba(255,255,255,0.88); margin-bottom: 1.5rem;
+    position: relative; z-index: 1;
+  }
+  .about-badge {
+    display: inline-flex; align-items: center; gap: .5rem;
+    background: rgba(201,151,58,0.15); border: 1px solid rgba(201,151,58,0.3);
+    color: var(--gold-light); font-size: .78rem; font-weight: 600;
+    letter-spacing: .05em; padding: .4rem .9rem; border-radius: 6px;
+  }
+
+  .about-text .section-sub { max-width: 100%; margin-bottom: 1.5rem; }
+
+  .about-pillars {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem;
+  }
+  .pillar {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1.25rem;
+    transition: box-shadow .2s;
+  }
+  .pillar:hover { box-shadow: var(--shadow); }
+  .pillar-icon { font-size: 1.5rem; margin-bottom: .5rem; }
+  .pillar h4 { font-size: .9rem; color: var(--navy); margin-bottom: .25rem; font-family: 'Inter', sans-serif; font-weight: 600; }
+  .pillar p { font-size: .82rem; color: var(--text-mid); line-height: 1.55; }
+
+  /* ── MISSION ── */
+  #mission { background: var(--white); }
+
+  .mission-cards {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem;
+  }
+  .mission-card {
+    border-radius: var(--radius-lg); padding: 2.25rem;
+    position: relative; overflow: hidden; transition: transform .2s, box-shadow .2s;
+  }
+  .mission-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+
+  .mission-card:nth-child(1) { background: linear-gradient(145deg, var(--navy) 0%, var(--navy-mid) 100%); color: white; }
+  .mission-card:nth-child(2) { background: linear-gradient(145deg, #2C5F3A 0%, #1E4529 100%); color: white; }
+  .mission-card:nth-child(3) { background: var(--gold-pale); color: var(--navy); }
+  .mission-card:nth-child(4) { background: linear-gradient(145deg, #4A3520 0%, #2E2010 100%); color: white; }
+
+  .mc-glow {
+    position: absolute; top: -30px; right: -30px;
+    width: 120px; height: 120px; border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+    pointer-events: none;
+  }
+  .mc-label {
+    font-size: .7rem; font-weight: 600; letter-spacing: .12em;
+    text-transform: uppercase; opacity: .6; margin-bottom: 1rem;
+  }
+  .mission-card h3 {
+    font-size: 1.35rem; margin-bottom: .85rem;
+  }
+  .mission-card:nth-child(3) h3 { color: var(--navy); }
+  .mission-card p { font-size: .9rem; line-height: 1.7; opacity: .88; }
+  .mission-card:nth-child(3) p { color: var(--text-mid); opacity: 1; }
+
+  /* ── PROGRAMS ── */
+  #programs { background: var(--off-white); }
+
+  .programs-note {
+    display: inline-flex; align-items: center; gap: .6rem;
+    background: rgba(10,22,40,0.06); border: 1px solid rgba(10,22,40,0.1);
+    padding: .6rem 1.2rem; border-radius: 8px;
+    font-size: .82rem; color: var(--text-mid); margin-bottom: 3rem;
+  }
+  .programs-note::before {
+    content: '🌱'; font-size: 1rem;
+  }
+
+  .programs-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;
+  }
+  .program-card {
+    background: var(--white); border-radius: var(--radius-lg);
+    padding: 2rem; border: 1px solid rgba(10,22,40,0.07);
+    transition: box-shadow .2s, transform .2s;
+    display: flex; flex-direction: column; gap: 1rem;
+  }
+  .program-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-3px); }
+
+  .prog-icon-wrap {
+    width: 52px; height: 52px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+    background: linear-gradient(135deg, var(--navy), var(--navy-mid));
+  }
+  .program-card h3 { font-size: 1.1rem; color: var(--navy); font-family: 'Inter', sans-serif; font-weight: 600; }
+  .program-card p { font-size: .88rem; color: var(--text-mid); line-height: 1.65; flex: 1; }
+
+  .prog-status {
+    display: inline-flex; align-items: center; gap: .4rem;
+    font-size: .73rem; font-weight: 600; letter-spacing: .05em;
+    color: var(--gold); background: rgba(201,151,58,0.1);
+    padding: .3rem .75rem; border-radius: 100px; align-self: flex-start;
+  }
+  .prog-status::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+
+  /* ── GOALS ── */
+  #goals { background: var(--navy); }
+  #goals .section-title { color: var(--white); }
+  #goals .section-sub { color: rgba(255,255,255,0.65); }
+  #goals .section-label { color: var(--gold-light); }
+
+  .goals-list {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem;
+    margin-top: 3.5rem;
+  }
+  .goal-item {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(201,151,58,0.2);
+    border-radius: var(--radius-lg); padding: 2rem;
+    transition: background .2s, border-color .2s;
+  }
+  .goal-item:hover { background: rgba(255,255,255,0.08); border-color: rgba(201,151,58,0.4); }
+
+  .goal-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem; font-weight: 700;
+    color: var(--gold); line-height: 1; margin-bottom: .75rem;
+    display: block;
+  }
+  .goal-item h3 { color: var(--white); font-size: 1.05rem; margin-bottom: .65rem; font-family: 'Inter', sans-serif; font-weight: 600; }
+  .goal-item p { color: rgba(255,255,255,0.55); font-size: .88rem; line-height: 1.65; }
+
+  /* ── FOUNDER ── */
+  #founder { background: var(--off-white); }
+
+  .founder-layout {
+    display: grid; grid-template-columns: 340px 1fr; gap: 5rem; align-items: start;
+  }
+  .founder-card {
+    background: linear-gradient(160deg, var(--navy) 0%, var(--navy-mid) 100%);
+    border-radius: var(--radius-lg); padding: 2.5rem;
+    text-align: center; color: white; box-shadow: var(--shadow-lg);
+  }
+  .founder-avatar {
+    width: 96px; height: 96px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    margin: 0 auto 1.25rem;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.5rem;
+  }
+  .founder-card h3 { font-size: 1.3rem; margin-bottom: .25rem; }
+  .founder-card .f-title { font-size: .82rem; color: rgba(255,255,255,0.6); margin-bottom: 1.5rem; }
+  .founder-tag {
+    display: inline-block; background: rgba(201,151,58,0.15);
+    border: 1px solid rgba(201,151,58,0.3);
+    color: var(--gold-light); font-size: .75rem; font-weight: 600;
+    padding: .35rem .85rem; border-radius: 6px; letter-spacing: .05em;
+  }
+
+  .founder-story h2 { margin-bottom: 1.25rem; }
+  .founder-story p { color: var(--text-mid); font-size: .97rem; line-height: 1.78; margin-bottom: 1.25rem; }
+  .founder-pull {
+    border-left: 3px solid var(--gold); padding-left: 1.5rem;
+    margin: 2rem 0;
+  }
+  .founder-pull p {
+    font-family: 'Playfair Display', serif; font-size: 1.2rem;
+    font-style: italic; color: var(--navy); line-height: 1.6; margin: 0;
+  }
+
+  /* ── STORIES ── */
+  #stories { background: var(--white); }
+
+  .stories-coming {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+    border-radius: var(--radius-lg); padding: 4rem;
+    text-align: center; color: white; max-width: 700px; margin: 0 auto;
+    position: relative; overflow: hidden;
+  }
+  .stories-coming::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(201,151,58,0.2) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .stories-icon { font-size: 3rem; margin-bottom: 1.25rem; }
+  .stories-coming h2 { font-size: 2rem; margin-bottom: 1rem; }
+  .stories-coming p { color: rgba(255,255,255,0.72); font-size: 1rem; max-width: 480px; margin: 0 auto 2rem; line-height: 1.7; }
+  .stories-tag-row {
+    display: flex; gap: .75rem; flex-wrap: wrap; justify-content: center;
+  }
+  .s-tag {
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.7); font-size: .78rem;
+    padding: .4rem .9rem; border-radius: 100px;
+  }
+
+  /* ── GET INVOLVED ── */
+  #get-involved { background: var(--off-white); }
+
+  .involve-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start;
+  }
+  .involve-opps h3 { font-size: 1.25rem; color: var(--navy); margin-bottom: 1.5rem; font-family: 'Inter', sans-serif; font-weight: 600; }
+  .opp-item {
+    display: flex; gap: 1rem; padding: 1.25rem 0;
+    border-bottom: 1px solid rgba(10,22,40,0.07);
+  }
+  .opp-item:last-child { border-bottom: none; }
+  .opp-dot {
+    width: 40px; height: 40px; border-radius: 10px; flex-shrink: 0;
+    background: linear-gradient(135deg, var(--navy), var(--navy-mid));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+  }
+  .opp-text h4 { font-size: .92rem; font-weight: 600; color: var(--navy); margin-bottom: .25rem; font-family: 'Inter', sans-serif; }
+  .opp-text p { font-size: .84rem; color: var(--text-mid); line-height: 1.55; }
+
+  /* ── FORM ── */
+  .form-card {
+    background: var(--white); border-radius: var(--radius-lg);
+    padding: 2.25rem; border: 1px solid rgba(10,22,40,0.07);
+    box-shadow: var(--shadow);
+  }
+  .form-card h3 { font-size: 1.3rem; color: var(--navy); margin-bottom: 1.5rem; font-family: 'Inter', sans-serif; font-weight: 600; }
+
+  .form-group { margin-bottom: 1.1rem; }
+  .form-group label {
+    display: block; font-size: .8rem; font-weight: 600;
+    color: var(--navy); margin-bottom: .4rem; letter-spacing: .03em;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%; padding: .75rem 1rem;
+    border: 1.5px solid rgba(10,22,40,0.12);
+    border-radius: 8px; font-family: 'Inter', sans-serif;
+    font-size: .9rem; color: var(--text-dark);
+    transition: border-color .2s, box-shadow .2s;
+    background: var(--off-white);
+    outline: none;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,151,58,0.12);
+    background: var(--white);
+  }
+  .form-group textarea { resize: vertical; min-height: 110px; }
+
+  .btn-submit {
+    width: 100%; background: var(--gold); color: var(--navy);
+    border: none; border-radius: 10px; padding: .9rem;
+    font-family: 'Inter', sans-serif; font-size: .95rem; font-weight: 600;
+    cursor: pointer; transition: background .2s, transform .15s;
+    margin-top: .5rem;
+  }
+  .btn-submit:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  /* ── DONATE ── */
+  #donate { background: var(--navy); }
+  #donate .section-title { color: var(--white); }
+  #donate .section-sub { color: rgba(255,255,255,0.65); }
+  #donate .section-label { color: var(--gold-light); }
+
+  .donate-layout {
+    display: grid; grid-template-columns: 1fr 400px; gap: 4rem; align-items: start;
+  }
+
+  .donate-amounts {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: .75rem;
+    margin-bottom: 1.5rem;
+  }
+  .amount-btn {
+    background: rgba(255,255,255,0.05);
+    border: 1.5px solid rgba(201,151,58,0.25);
+    color: var(--white); border-radius: 10px;
+    padding: 1.1rem .5rem; font-family: 'Inter', sans-serif;
+    font-size: 1.1rem; font-weight: 600; cursor: pointer;
+    transition: background .2s, border-color .2s, transform .15s;
+    text-align: center;
+  }
+  .amount-btn:hover, .amount-btn.active {
+    background: rgba(201,151,58,0.15); border-color: var(--gold-light);
+    transform: translateY(-2px);
+  }
+  .amount-btn.active { color: var(--gold-light); }
+  .amount-label { display: block; font-size: .68rem; font-weight: 400; color: rgba(255,255,255,0.5); margin-top: .25rem; }
+
+  .donate-cta {
+    display: flex; flex-direction: column; gap: 1rem;
+  }
+  .paypal-btn {
+    display: flex; align-items: center; justify-content: center; gap: .75rem;
+    background: var(--gold); color: var(--navy);
+    padding: 1rem 1.5rem; border-radius: 10px;
+    font-family: 'Inter', sans-serif; font-weight: 700; font-size: 1rem;
+    text-decoration: none; transition: background .2s, transform .15s;
+    box-shadow: 0 4px 20px rgba(201,151,58,0.35);
+  }
+  .paypal-btn:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  .donate-note {
+    font-size: .82rem; color: rgba(255,255,255,0.45); text-align: center;
+    line-height: 1.65;
+  }
+
+  .donate-why {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(201,151,58,0.15);
+    border-radius: var(--radius-lg); padding: 2rem;
+  }
+  .donate-why h3 { color: var(--white); font-size: 1.15rem; margin-bottom: 1.25rem; font-family: 'Inter', sans-serif; font-weight: 600; }
+  .why-point {
+    display: flex; gap: .85rem; margin-bottom: .85rem;
+  }
+  .why-point:last-child { margin-bottom: 0; }
+  .why-icon { font-size: 1.15rem; flex-shrink: 0; }
+  .why-point p { font-size: .88rem; color: rgba(255,255,255,0.65); line-height: 1.6; }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--off-white); }
+
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start;
+  }
+  .contact-info h3 { font-size: 1.5rem; margin-bottom: .75rem; }
+  .contact-info p { color: var(--text-mid); font-size: .97rem; margin-bottom: 2rem; line-height: 1.7; }
+
+  .contact-email {
+    display: flex; align-items: center; gap: .85rem;
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1.1rem 1.4rem;
+    text-decoration: none; margin-bottom: 1.25rem;
+    transition: box-shadow .2s;
+  }
+  .contact-email:hover { box-shadow: var(--shadow); }
+  .contact-email-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--navy), var(--navy-mid));
+    display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0;
+  }
+  .contact-email-text { color: var(--text-dark); }
+  .contact-email-text span { display: block; font-size: .75rem; color: var(--text-muted); font-weight: 500; margin-bottom: .1rem; }
+  .contact-email-text strong { font-size: .92rem; font-weight: 600; color: var(--navy); }
+
+  .social-row { display: flex; gap: .75rem; margin-top: 1.5rem; }
+  .social-btn {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: var(--white); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--text-mid); font-size: 1.1rem; text-decoration: none;
+    transition: border-color .2s, background .2s, color .2s, box-shadow .2s;
+    font-size: 1.15rem;
+  }
+  .social-btn:hover {
+    background: var(--navy); color: white; border-color: var(--navy);
+    box-shadow: var(--shadow);
+  }
+
+  .social-label {
+    font-size: .78rem; color: var(--text-muted); margin-top: .75rem;
+    font-style: italic;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #040D1A;
+    border-top: 1px solid rgba(201,151,58,0.1);
+    padding: 4rem 2rem 2rem;
+  }
+  .footer-main {
+    display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 3rem;
+    max-width: 1120px; margin: 0 auto 3rem;
+  }
+  .footer-brand .footer-logo {
+    display: flex; align-items: center; gap: 10px; margin-bottom: 1.25rem;
+    text-decoration: none;
+  }
+  .footer-logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem; font-weight: 700; color: var(--white);
+  }
+  .footer-mission {
+    color: rgba(255,255,255,0.5); font-size: .88rem; line-height: 1.7;
+    max-width: 280px; margin-bottom: 1.5rem;
+  }
+  .footer-email a {
+    color: var(--gold-light); font-size: .85rem; text-decoration: none;
+  }
+  .footer-email a:hover { text-decoration: underline; }
+
+  .footer-col h4 {
+    color: rgba(255,255,255,0.5); font-size: .73rem; font-weight: 600;
+    letter-spacing: .1em; text-transform: uppercase; margin-bottom: 1.1rem;
+    font-family: 'Inter', sans-serif;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: .55rem; }
+  .footer-col ul li a {
+    color: rgba(255,255,255,0.6); font-size: .88rem; text-decoration: none;
+    transition: color .2s;
+  }
+  .footer-col ul li a:hover { color: var(--gold-light); }
+
+  .footer-bottom {
+    max-width: 1120px; margin: 0 auto;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding-top: 1.75rem;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 1rem; flex-wrap: wrap;
+  }
+  .footer-bottom p {
+    color: rgba(255,255,255,0.3); font-size: .8rem;
+  }
+  .footer-social { display: flex; gap: .6rem; }
+  .f-social-btn {
+    width: 34px; height: 34px; border-radius: 8px;
+    background: rgba(255,255,255,0.06);
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.4); font-size: 1rem; text-decoration: none;
+    transition: background .2s, color .2s;
+  }
+  .f-social-btn:hover { background: rgba(201,151,58,0.15); color: var(--gold-light); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .about-grid, .founder-layout, .involve-grid, .donate-layout, .contact-grid {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+    .footer-main { grid-template-columns: 1fr 1fr; }
+    .donate-amounts { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 680px) {
+    section { padding: 4rem 1.25rem; }
+    nav { padding: 0 1.25rem; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .footer-main { grid-template-columns: 1fr; gap: 2rem; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+    .stories-coming { padding: 2.5rem 1.5rem; }
+    .about-pillars { grid-template-columns: 1fr; }
+    .mission-cards { grid-template-columns: 1fr; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <a href="#home" class="nav-logo">
+    <svg class="nav-logo-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="18" cy="18" r="18" fill="rgba(201,151,58,0.12)"/>
+      <path d="M18 10 L18 26 M10 18 L26 18" stroke="#C9973A" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M13 13 L23 23 M23 13 L13 23" stroke="rgba(201,151,58,0.35)" stroke-width="1.5" stroke-linecap="round"/>
+      <circle cx="18" cy="18" r="4" fill="#C9973A" opacity=".25"/>
+      <circle cx="18" cy="18" r="2" fill="#C9973A"/>
+    </svg>
+    <div class="nav-logo-text">
+      Hope Past Cancer
+      <span>Nonprofit Organization</span>
+    </div>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#mission">Mission</a></li>
+    <li><a href="#programs">Programs</a></li>
+    <li><a href="#goals">Goals</a></li>
+    <li><a href="#founder">Founder</a></li>
+    <li><a href="#get-involved">Get Involved</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li class="nav-donate"><a href="#donate">Donate</a></li>
+  </ul>
+
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#home" onclick="closeMenu()">Home</a>
+  <a href="#about" onclick="closeMenu()">About</a>
+  <a href="#mission" onclick="closeMenu()">Mission & Vision</a>
+  <a href="#programs" onclick="closeMenu()">Programs</a>
+  <a href="#goals" onclick="closeMenu()">Goals</a>
+  <a href="#founder" onclick="closeMenu()">Founder</a>
+  <a href="#get-involved" onclick="closeMenu()">Get Involved</a>
+  <a href="#contact" onclick="closeMenu()">Contact</a>
+  <a href="#donate" class="mob-donate" onclick="closeMenu()">Donate Now</a>
+</div>
+
+<!-- HERO -->
+<section id="home">
+
+  <!-- Stars -->
+  <div class="hero-stars" id="hero-stars"></div>
+
+  <!-- Animated arc -->
+  <svg class="hero-arc" viewBox="0 0 1400 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="arcGrad" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#C9973A" stop-opacity=".22"/>
+        <stop offset="100%" stop-color="#C9973A" stop-opacity="0"/>
+      </radialGradient>
+      <filter id="glow">
+        <feGaussianBlur stdDeviation="8" result="blur"/>
+        <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+    </defs>
+    <ellipse cx="700" cy="260" rx="680" ry="200" fill="url(#arcGrad)"/>
+    <path d="M 80 260 Q 700 60 1320 260" stroke="#C9973A" stroke-width="1.5" stroke-opacity=".35" fill="none" filter="url(#glow)">
+      <animate attributeName="stroke-opacity" values=".2;.5;.2" dur="4s" repeatCount="indefinite"/>
+    </path>
+    <path d="M 160 260 Q 700 90 1240 260" stroke="#E8B84B" stroke-width=".8" stroke-opacity=".2" fill="none">
+      <animate attributeName="stroke-opacity" values=".15;.35;.15" dur="5s" repeatCount="indefinite"/>
+    </path>
+  </svg>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">Newly Launched Nonprofit</div>
+    <h1 class="hero-h1">Hope <em>Past</em> Cancer</h1>
+    <p class="hero-sub">A newly launched nonprofit dedicated to bringing hope, support, and encouragement to children and families facing cancer.</p>
+    <div class="hero-btns">
+      <a href="#get-involved" class="btn-primary">Get Involved</a>
+      <a href="#donate" class="btn-outline">Donate Today</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual fade-in">
+        <div class="about-card-visual">
+          <span class="quote-mark">&ldquo;</span>
+          <p>Every child deserves to feel seen, supported, and full of hope — no matter what battle they're facing. Hope Past Cancer was born from that belief, and it's the promise we're building toward.</p>
+          <span class="about-badge">✦ Our Founding Promise</span>
+        </div>
+      </div>
+      <div class="about-text fade-in">
+        <div class="section-label">About Us</div>
+        <div class="divider"></div>
+        <h2 class="section-title">A New Organization<br>Built for a Meaningful Purpose</h2>
+        <p class="section-sub">Hope Past Cancer was recently founded by a student who saw firsthand how isolating and overwhelming a cancer diagnosis can be — not just for the child, but for their entire family.</p>
+        <p class="section-sub">We're in our early stages, working to build a foundation of programs, partnerships, and volunteers who share our belief that no family should face this journey alone. From care packages to school awareness campaigns, everything we're building is designed with compassion at the center.</p>
+        <div class="about-pillars">
+          <div class="pillar">
+            <div class="pillar-icon">💛</div>
+            <h4>Compassion-First</h4>
+            <p>Every decision we make is guided by empathy for the families we hope to serve.</p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">🌱</div>
+            <h4>Growing Together</h4>
+            <p>We're building this organization with our community — from day one.</p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">🤝</div>
+            <h4>Community Driven</h4>
+            <p>Volunteers, partners, and supporters are the heart of what we're creating.</p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">🌟</div>
+            <h4>Honest & Transparent</h4>
+            <p>We're new, and we're open about it. Every dollar and effort will be accounted for.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION & VISION -->
+<section id="mission">
+  <div class="container">
+    <div class="section-header centered fade-in">
+      <div class="section-label">What We Stand For</div>
+      <div class="divider"></div>
+      <h2 class="section-title">Mission & Vision</h2>
+      <p class="section-sub">Four cornerstones that will guide everything Hope Past Cancer does, now and into the future.</p>
+    </div>
+    <div class="mission-cards">
+      <div class="mission-card fade-in">
+        <div class="mc-glow"></div>
+        <div class="mc-label">Our Mission</div>
+        <h3>To Bring Hope to Children Facing Cancer</h3>
+        <p>Our mission is to provide emotional support, practical resources, and a sense of community to children battling cancer and the families who love them — reminding them that they are never alone.</p>
+      </div>
+      <div class="mission-card fade-in">
+        <div class="mc-glow"></div>
+        <div class="mc-label">Our Vision</div>
+        <h3>A World Where No Child Faces Cancer in Isolation</h3>
+        <p>We envision a future where every child diagnosed with cancer has access to a network of care, encouragement, and resources that helps them and their family navigate each step of the journey.</p>
+      </div>
+      <div class="mission-card fade-in">
+        <div class="mc-glow"></div>
+        <div class="mc-label">Community</div>
+        <h3>Building a Circle of Support Around Every Family</h3>
+        <p>We're working to create a community of volunteers, advocates, and supporters who show up for these families in tangible ways — whether through a care package, a kind word, or sustained awareness.</p>
+      </div>
+      <div class="mission-card fade-in">
+        <div class="mc-glow"></div>
+        <div class="mc-label">Growth</div>
+        <h3>Expanding Our Reach, One Program at a Time</h3>
+        <p>As we grow, we plan to expand our programs from local efforts into a broader network of support, with the long-term goal of partnering with hospitals, schools, and organizations nationwide.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMS -->
+<section id="programs">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-label">Our Planned Initiatives</div>
+      <div class="divider"></div>
+      <h2 class="section-title">Programs in Development</h2>
+      <p class="section-sub">These programs represent what we're actively working to build. As Hope Past Cancer grows, these initiatives will come to life through your support.</p>
+    </div>
+    <div class="programs-note fade-in">
+      These programs are currently being developed. We are committed to launching each initiative as we grow our volunteer base and funding.
+    </div>
+    <div class="programs-grid">
+      <div class="program-card fade-in">
+        <div class="prog-icon-wrap">📦</div>
+        <h3>Hospital Care Packages</h3>
+        <p>We plan to assemble and deliver thoughtfully curated care packages to children undergoing cancer treatment in local hospitals — filled with comfort items, activities, and words of encouragement.</p>
+        <span class="prog-status">In Development</span>
+      </div>
+      <div class="program-card fade-in">
+        <div class="prog-icon-wrap">🏠</div>
+        <h3>Family Support Resources</h3>
+        <p>We're building a resource hub to help families navigate the practical and emotional challenges of a cancer diagnosis — from guidance on support services to connections with others who understand.</p>
+        <span class="prog-status">In Development</span>
+      </div>
+      <div class="program-card fade-in">
+        <div class="prog-icon-wrap">🎓</div>
+        <h3>School Awareness Campaigns</h3>
+        <p>Our school outreach program aims to educate students about childhood cancer — building empathy, reducing isolation for children returning to school after treatment, and fostering inclusive communities.</p>
+        <span class="prog-status">Planning Stage</span>
+      </div>
+      <div class="program-card fade-in">
+        <div class="prog-icon-wrap">🙋</div>
+        <h3>Volunteer Network</h3>
+        <p>We're laying the groundwork for a dedicated volunteer network of caring individuals who want to give their time, skills, and hearts to support children and families affected by cancer.</p>
+        <span class="prog-status">Recruiting Now</span>
+      </div>
+      <div class="program-card fade-in">
+        <div class="prog-icon-wrap">🎉</div>
+        <h3>Community Events</h3>
+        <p>Future community events will bring together families, volunteers, and supporters to raise awareness, build connections, and celebrate the strength and resilience of children living with cancer.</p>
+        <span class="prog-status">Coming Soon</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GOALS -->
+<section id="goals">
+  <div class="container">
+    <div class="section-header centered fade-in">
+      <div class="section-label">Looking Forward</div>
+      <div class="divider" style="margin:0 auto 1.5rem;"></div>
+      <h2 class="section-title" style="color:white;">Our Goals</h2>
+      <p class="section-sub" style="margin:0 auto; color:rgba(255,255,255,0.62);">As a newly launched organization, these are the milestones we're working toward. Every volunteer, donor, and supporter brings us closer.</p>
+    </div>
+    <div class="goals-list">
+      <div class="goal-item fade-in">
+        <span class="goal-num">01</span>
+        <h3>Build a Volunteer Network</h3>
+        <p>Recruit passionate volunteers from local schools, universities, and the broader community who want to make a real difference in the lives of children with cancer.</p>
+      </div>
+      <div class="goal-item fade-in">
+        <span class="goal-num">02</span>
+        <h3>Launch Care Package Initiatives</h3>
+        <p>Develop and deliver our first round of care packages to children undergoing treatment, starting locally and expanding our reach as we grow.</p>
+      </div>
+      <div class="goal-item fade-in">
+        <span class="goal-num">03</span>
+        <h3>Partner with Schools</h3>
+        <p>Establish awareness campaigns in local schools to foster compassion, educate students, and create supportive environments for children affected by cancer.</p>
+      </div>
+      <div class="goal-item fade-in">
+        <span class="goal-num">04</span>
+        <h3>Expand Awareness Efforts</h3>
+        <p>Grow our online presence and community outreach to amplify awareness of childhood cancer and connect more families with the support they need.</p>
+      </div>
+      <div class="goal-item fade-in">
+        <span class="goal-num">05</span>
+        <h3>Establish Hospital Partnerships</h3>
+        <p>Work toward formal relationships with local hospitals to bring our support programs directly to children receiving treatment.</p>
+      </div>
+      <div class="goal-item fade-in">
+        <span class="goal-num">06</span>
+        <h3>Grow into a Sustainable Organization</h3>
+        <p>Build the financial foundation and operational structure needed to sustain and expand our programs well into the future.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDER -->
+<section id="founder">
+  <div class="container">
+    <div class="founder-layout">
+      <div class="fade-in">
+        <div class="founder-card">
+          <div class="founder-avatar">🌟</div>
+          <h3>Hope Past Cancer</h3>
+          <div class="f-title">Founder</div>
+          <span class="founder-tag">✦ Student &amp; Advocate</span>
+        </div>
+      </div>
+      <div class="founder-story fade-in">
+        <div class="section-label">The Story Behind Hope Past Cancer</div>
+        <div class="divider"></div>
+        <h2 class="section-title">Founded with Purpose,<br>Built with Heart</h2>
+        <p>Hope Past Cancer was started by a student who felt a calling to do something meaningful after witnessing how devastating a cancer diagnosis can be — not just for the child, but for every single person who loves them.</p>
+        <p>Watching children face some of the hardest moments of their lives, often far from home and surrounded by clinical environments, made one thing clear: these kids and their families needed more than medical care. They needed to feel remembered, celebrated, and surrounded by hope.</p>
+        <div class="founder-pull">
+          <p>"I wanted to do something — anything — to let children with cancer know that there are people out there rooting for them. That's where Hope Past Cancer began."</p>
+        </div>
+        <p>Starting an organization from scratch as a student isn't easy, but the mission is too important to wait. Hope Past Cancer is being built carefully and honestly, with the goal of creating something that truly lasts and truly helps.</p>
+        <p>We're early in our journey, but every step we take is one step closer to being there for the families who need us most.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STORIES -->
+<section id="stories">
+  <div class="container">
+    <div class="section-header centered fade-in">
+      <div class="section-label">Stories</div>
+      <div class="divider"></div>
+    </div>
+    <div class="stories-coming fade-in">
+      <div class="stories-icon">📖</div>
+      <h2>Stories Coming Soon</h2>
+      <p>As Hope Past Cancer grows, this space will be filled with stories from the families we've supported, the volunteers who've given their time, and the community members who've joined our mission. These are the stories that will define who we are.</p>
+      <div class="stories-tag-row">
+        <span class="s-tag">Family Stories</span>
+        <span class="s-tag">Volunteer Experiences</span>
+        <span class="s-tag">Community Voices</span>
+        <span class="s-tag">Moments of Hope</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GET INVOLVED -->
+<section id="get-involved">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-label">Join the Mission</div>
+      <div class="divider"></div>
+      <h2 class="section-title">Get Involved</h2>
+      <p class="section-sub">There are many ways to support Hope Past Cancer — whether you have time, skills, or simply a heart for this cause.</p>
+    </div>
+    <div class="involve-grid">
+      <div class="involve-opps fade-in">
+        <h3>Ways to Volunteer</h3>
+        <div class="opp-item">
+          <div class="opp-dot">📦</div>
+          <div class="opp-text">
+            <h4>Care Package Assembly</h4>
+            <p>Help us put together comfort packages for children in treatment. We'll need hands and hearts when our first initiative launches.</p>
+          </div>
+        </div>
+        <div class="opp-item">
+          <div class="opp-dot">📣</div>
+          <div class="opp-text">
+            <h4>Awareness & Outreach</h4>
+            <p>Help spread the word about Hope Past Cancer through social media, community events, or conversations in your school or workplace.</p>
+          </div>
+        </div>
+        <div class="opp-item">
+          <div class="opp-dot">🎓</div>
+          <div class="opp-text">
+            <h4>School Program Support</h4>
+            <p>Help us bring awareness campaigns to local schools, assisting with presentations, materials, and student engagement efforts.</p>
+          </div>
+        </div>
+        <div class="opp-item">
+          <div class="opp-dot">💻</div>
+          <div class="opp-text">
+            <h4>Creative & Digital Help</h4>
+            <p>If you have skills in design, writing, photography, or social media, we'd love your help building our presence and telling our story.</p>
+          </div>
+        </div>
+      </div>
+      <div class="form-card fade-in">
+        <h3>Sign Up to Get Involved</h3>
+        <form onsubmit="handleForm(event, 'involve')">
+          <div class="form-group">
+            <label for="inv-name">Full Name</label>
+            <input type="text" id="inv-name" placeholder="Your name" required>
+          </div>
+          <div class="form-group">
+            <label for="inv-email">Email Address</label>
+            <input type="email" id="inv-email" placeholder="your@email.com" required>
+          </div>
+          <div class="form-group">
+            <label for="inv-interest">Area of Interest</label>
+            <select id="inv-interest">
+              <option value="">Select an area…</option>
+              <option>Care Package Assembly</option>
+              <option>Awareness & Outreach</option>
+              <option>School Program Support</option>
+              <option>Creative & Digital Help</option>
+              <option>General Volunteering</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="inv-message">Tell Us About Yourself</label>
+            <textarea id="inv-message" placeholder="Share a bit about why you'd like to get involved…"></textarea>
+          </div>
+          <button type="submit" class="btn-submit" id="inv-btn">Send My Interest</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DONATE -->
+<section id="donate">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-label">Make a Difference</div>
+      <div class="divider" style="background: linear-gradient(90deg, var(--gold), var(--gold-light));"></div>
+      <h2 class="section-title">Support Our Mission</h2>
+      <p class="section-sub">Your donation directly supports the development of our programs, care packages, and the resources that will help children and families facing cancer.</p>
+    </div>
+    <div class="donate-layout">
+      <div class="fade-in">
+        <p style="color:rgba(255,255,255,0.6); font-size:.9rem; margin-bottom:1.25rem; font-weight:500;">Choose a giving amount:</p>
+        <div class="donate-amounts">
+          <button class="amount-btn" onclick="selectAmount(this, '$10')">
+            $10 <span class="amount-label">Starter Gift</span>
+          </button>
+          <button class="amount-btn active" onclick="selectAmount(this, '$25')">
+            $25 <span class="amount-label">Most Popular</span>
+          </button>
+          <button class="amount-btn" onclick="selectAmount(this, '$50')">
+            $50 <span class="amount-label">Impact Gift</span>
+          </button>
+          <button class="amount-btn" onclick="selectAmount(this, '$100')">
+            $100 <span class="amount-label">Champion</span>
+          </button>
+        </div>
+
+        <div class="donate-cta">
+          <a href="https://www.paypal.com/paypalme/hopepastcancer" target="_blank" rel="noopener" class="paypal-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M7.076 21.337H2.47a.641.641 0 01-.633-.74L4.944.901C5.026.382 5.474 0 5.998 0h7.46c2.57 0 4.578.543 5.69 1.81 1.01 1.15 1.304 2.42 1.012 4.287-.023.143-.047.288-.077.437-.983 5.05-4.349 6.797-8.647 6.797h-2.19c-.524 0-.968.382-1.05.9l-1.12 7.106zm14.146-14.42a3.35 3.35 0 01-.607 1.374 6.467 6.467 0 01-4.35 2.016c-.5.026-1 .026-1.5.026H12.5l-1 6.34h3.07c.458 0 .844-.332.914-.784l.748-4.74c.07-.452.457-.784.915-.784h.59c3.73 0 6.645-1.514 7.494-5.9.34-1.762.174-3.24-.01-4.13a3.62 3.62 0 00-4.999 6.582z" fill="#009CDE"/></svg>
+            Donate via PayPal &nbsp;&mdash;&nbsp; @hopepastcancer
+          </a>
+          <p class="donate-note">
+            You'll be directed to PayPal to complete your secure donation.<br>
+            Every contribution, large or small, helps us build something meaningful.
+          </p>
+        </div>
+      </div>
+
+      <div class="donate-why fade-in">
+        <h3>Where Your Donation Goes</h3>
+        <div class="why-point">
+          <div class="why-icon">📦</div>
+          <p>Funding the materials and assembly of care packages for children in treatment — comfort items, activities, and messages of hope.</p>
+        </div>
+        <div class="why-point">
+          <div class="why-icon">📣</div>
+          <p>Supporting awareness campaigns in schools and communities to reduce isolation and build understanding around childhood cancer.</p>
+        </div>
+        <div class="why-point">
+          <div class="why-icon">🌐</div>
+          <p>Growing our organizational infrastructure so we can serve more families, in more places, with greater consistency.</p>
+        </div>
+        <div class="why-point">
+          <div class="why-icon">🤝</div>
+          <p>Building the volunteer network and resources needed to sustain and expand our support programs long into the future.</p>
+        </div>
+        <div style="margin-top:1.5rem; padding-top:1.5rem; border-top:1px solid rgba(255,255,255,0.08);">
+          <p style="font-size:.8rem; color:rgba(255,255,255,0.4); line-height:1.65;">Hope Past Cancer is a newly launched nonprofit. All donations go directly toward developing our mission-driven programs and initiatives.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info fade-in">
+        <div class="section-label">Reach Out</div>
+        <div class="divider"></div>
+        <h3 class="section-title">Let's Connect</h3>
+        <p>Whether you have a question, want to explore a partnership, or simply want to say hello — we'd love to hear from you. Hope Past Cancer is built on community, and that starts with a conversation.</p>
+
+        <a href="mailto:hopepastcancer@gmail.com" class="contact-email">
+          <div class="contact-email-icon">✉️</div>
+          <div class="contact-email-text">
+            <span>Email Us</span>
+            <strong>hopepastcancer@gmail.com</strong>
+          </div>
+        </a>
+
+        <div class="social-row">
+          <a href="#" class="social-btn" title="Facebook">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </a>
+          <a href="#" class="social-btn" title="Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+          <a href="#" class="social-btn" title="X / Twitter">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <a href="#" class="social-btn" title="LinkedIn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </a>
+        </div>
+        <p class="social-label">Social accounts coming soon — follow along as we grow.</p>
+      </div>
+
+      <div class="form-card fade-in">
+        <h3>Send Us a Message</h3>
+        <form onsubmit="handleForm(event, 'contact')">
+          <div class="form-group">
+            <label for="con-name">Full Name</label>
+            <input type="text" id="con-name" placeholder="Your name" required>
+          </div>
+          <div class="form-group">
+            <label for="con-email">Email Address</label>
+            <input type="email" id="con-email" placeholder="your@email.com" required>
+          </div>
+          <div class="form-group">
+            <label for="con-subject">Subject</label>
+            <select id="con-subject">
+              <option value="">Select a topic…</option>
+              <option>General Inquiry</option>
+              <option>Volunteer Interest</option>
+              <option>Partnership or Collaboration</option>
+              <option>Donation Question</option>
+              <option>Media or Press</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="con-message">Message</label>
+            <textarea id="con-message" placeholder="How can we help or connect?" required></textarea>
+          </div>
+          <button type="submit" class="btn-submit" id="con-btn">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-main">
+    <div class="footer-brand">
+      <a href="#home" class="footer-logo">
+        <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
+          <circle cx="18" cy="18" r="18" fill="rgba(201,151,58,0.1)"/>
+          <path d="M18 10 L18 26 M10 18 L26 18" stroke="#C9973A" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="18" cy="18" r="2" fill="#C9973A"/>
+        </svg>
+        <span class="footer-logo-text">Hope Past Cancer</span>
+      </a>
+      <p class="footer-mission">A newly launched nonprofit dedicated to bringing hope, support, and encouragement to children and families facing cancer. We're building something meaningful — one step at a time.</p>
+      <div class="footer-email">
+        <a href="mailto:hopepastcancer@gmail.com">hopepastcancer@gmail.com</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#mission">Mission & Vision</a></li>
+        <li><a href="#programs">Programs</a></li>
+        <li><a href="#goals">Goals</a></li>
+        <li><a href="#founder">Founder</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Take Action</h4>
+      <ul>
+        <li><a href="#get-involved">Get Involved</a></li>
+        <li><a href="#donate">Donate</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="mailto:hopepastcancer@gmail.com">Email Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom container">
+    <p>&copy; 2025 Hope Past Cancer. All rights reserved. A newly launched nonprofit organization.</p>
+    <div class="footer-social">
+      <a href="#" class="f-social-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+      </a>
+      <a href="#" class="f-social-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      </a>
+      <a href="#" class="f-social-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Stars
+  const starsContainer = document.getElementById('hero-stars');
+  for (let i = 0; i < 55; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random() * 2.5 + .5;
+    s.style.cssText = `
+      left:${Math.random()*100}%;
+      top:${Math.random()*100}%;
+      width:${size}px; height:${size}px;
+      --d:${2+Math.random()*3}s;
+      --delay:${Math.random()*4}s;
+      --min-op:${.1+Math.random()*.2};
+      --max-op:${.5+Math.random()*.5};
+    `;
+    starsContainer.appendChild(s);
+  }
+
+  // Nav scroll
+  window.addEventListener('scroll', () => {
+    document.getElementById('main-nav').classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // Mobile menu
+  function toggleMenu() {
+    document.getElementById('mobile-menu').classList.toggle('open');
+  }
+  function closeMenu() {
+    document.getElementById('mobile-menu').classList.remove('open');
+  }
+
+  // Fade in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        // Stagger siblings
+        const siblings = e.target.parentElement.querySelectorAll('.fade-in');
+        siblings.forEach((sib, i) => {
+          setTimeout(() => sib.classList.add('visible'), i * 80);
+        });
+      }
+    });
+  }, { threshold: .12 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Amount selection
+  function selectAmount(btn, amount) {
+    document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  // Form handlers
+  function handleForm(e, type) {
+    e.preventDefault();
+    const btnId = type === 'involve' ? 'inv-btn' : 'con-btn';
+    const btn = document.getElementById(btnId);
+    const original = btn.textContent;
+    btn.textContent = '✓ Sent! Thank you.';
+    btn.style.background = '#2C5F3A';
+    btn.style.color = 'white';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.textContent = original;
+      btn.style.background = '';
+      btn.style.color = '';
+      btn.disabled = false;
+      e.target.reset();
+    }, 4000);
+  }
+</script>
+</body>
+</html>
